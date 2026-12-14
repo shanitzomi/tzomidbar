@@ -104,6 +104,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sand)
 .gal-wrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
 .vid{margin:0;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 40px -24px rgba(60,25,5,.6)}
 .vid video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+@media(min-width:821px){.gal-wrap{grid-template-columns:auto minmax(0,1fr);row-gap:0}.gal-wrap>div{display:contents}.gal-head{grid-column:2;grid-row:1}.tabs{grid-column:2;grid-row:2}.gallery{grid-column:2;grid-row:3}.vid{grid-column:1;grid-row:3;align-self:start}.vid video{height:clamp(300px,40vw,480px);width:auto}}
 .gal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
 .gal-head h2{margin:0}
 .arrows{display:flex;gap:8px}
@@ -441,7 +442,7 @@ footer summary{cursor:pointer;text-align:center;text-decoration:underline;min-he
   <a data-k="airbnb" href="#contact"><svg aria-hidden="true"><use href="#i-bnb"/></svg>Airbnb</a>
 </nav>
 
-<script src="content.js"></script>
+<script src="content.js?v=202612141431"></script>
 <script>
 {
 let S = window.SITE || {};
