@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>צומדבר | צימר זוגי עם ג'קוזי במרחב עם, הנגב</title>
-<meta name="claude:search" content="אתר לצימר זוגי במדבר בסגנון גלויה ממסע: חותמת עגולה, קווי הרים מצוירים ביד, כתב יד ונייר חולי. תמונות לפי חדרים, סרטון, זמני כניסה, סרגל זמני נסיעה לטיולים ואוכל כשר באזור, עם סרגל הזמנה בתחתית המסך בנייד. נקרא גם דף נחיתה או אתר לצימר.">
-<meta name="description" content="צומדבר – צימר זוגי מפנק עם ג'קוזי ומטבחון במרחב עם שבנגב, בין שדה בוקר לירוחם. להזמנות 052-5719393.">
+<meta name="description" content="צומדבר – צימר זוגי מפנק עם ג'קוזי ומטבח מאובזר במרחב עם שבנגב, בין שדה בוקר לירוחם. להזמנות 052-5719393.">
 <meta name="theme-color" content="#f6e7d2">
 <meta property="og:title" content="צומדבר – צימר זוגי עם ג'קוזי במדבר">
 <meta property="og:description" content="צאו למדבר בצימר של צומי. מרחב עם, רמת הנגב.">
-<meta property="og:image" content="img/bed-01.jpg">
+<meta property="og:image" content="https://shanitzomi.github.io/tzomidbar/img/bed-01.jpg">
+<meta property="og:url" content="https://shanitzomi.github.io/tzomidbar/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shanitzomi.github.io/tzomidbar/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <link rel="icon" href="img/logo.webp">
@@ -151,6 +153,18 @@ dialog#lb::backdrop{background:rgba(22,12,6,.92)}
 .cols li{border-bottom:1px solid var(--line);padding-bottom:6px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 
+/* reviews */
+.reviews{background:var(--sand)}
+.reviews .wrap{text-align:center}
+.score{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;margin-top:4px}
+.score b{font-family:var(--disp);font-size:46px;color:var(--rust);line-height:1}
+.score .stars{color:var(--ochre);font-size:22px;letter-spacing:2px}
+.score:hover span:last-child{text-decoration:underline}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;text-align:start}
+.quotes figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;position:relative}
+.quotes figure::before{content:"”";position:absolute;top:-6px;inset-inline-start:14px;font:700 64px/1 Georgia,serif;color:var(--ochre);opacity:.7}
+.quotes blockquote{margin:14px 0 10px;font-size:18px;line-height:1.6}
+.quotes figcaption{color:var(--soft);font-size:15px}
 /* trips ruler */
 .trips{background:var(--sand2)}
 .ruler{list-style:none;margin:28px 0 0;padding:0;position:relative}
@@ -168,6 +182,12 @@ dialog#lb::backdrop{background:rgba(22,12,6,.92)}
 a.q{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,var(--rust) 60%,transparent);text-underline-offset:4px}
 a.q:hover{color:var(--rust);text-decoration-style:solid}
 .spots li:last-child::after{display:none}
+.ruler details>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ruler details>summary::-webkit-details-marker{display:none}
+.ruler details>summary .more{font-size:15px;font-weight:700;color:var(--rust);white-space:nowrap}
+.ruler details>summary .more::after{content:" ▾"}
+.ruler details[open]>summary .more{display:none}
+.ruler details>summary:hover h3{color:var(--rust)}
 .note{color:var(--soft);font-size:15px;margin-top:18px}
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin-top:22px;overscroll-behavior-x:contain}
 .strip figure{position:relative;margin:0;flex:0 0 min(78%,380px);scroll-snap-align:start;border-radius:8px;overflow:hidden;background:var(--line)}
@@ -306,6 +326,14 @@ footer summary{cursor:pointer;text-align:center;text-decoration:underline;min-he
       <div class="tabs" id="tabs" role="tablist" aria-label="אזורים בצימר"></div>
       <div class="gallery" id="gal" role="tabpanel" tabindex="0" aria-label="תמונות. גוללים לצדדים ולוחצים להגדלה"></div>
     </div>
+  </div>
+</section>
+
+<section class="band reviews" id="reviews" aria-labelledby="revTitle">
+  <div class="wrap">
+    <h2 id="revTitle" data-t="reviews.title"></h2>
+    <a class="score" data-k="maps" href="#contact" target="_blank" rel="noopener"><b data-t="reviews.rating"></b><span class="stars" aria-hidden="true">★★★★★</span><span data-t="reviews.source"></span></a>
+    <div class="quotes" id="quotes"></div>
   </div>
 </section>
 
@@ -512,10 +540,12 @@ $('lFood').innerHTML = li(S.local?.food);
 $('lAct').innerHTML = li(S.local?.activities);
 $('lWalk').innerHTML = lis(S.local?.walking, 'מרחב עם');
 
+/* reviews */
+$('quotes').innerHTML = (S.reviews?.quotes || []).map(q => `<figure><blockquote>${esc(q.text)}</blockquote><figcaption>– ${esc(q.by)}, ביקורת בגוגל</figcaption></figure>`).join('');
 /* trips ruler */
 const house = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 $('ruler').innerHTML = `<li class="home"><div class="min">${house}</div><div><h3>הצימר</h3><p>מרחב עם</p></div></li>` +
-  (S.areas || []).map(a => `<li><div class="min"><b${String(a.time).length > 2 ? ' class="rng"' : ''}>${esc(a.time)}</b><small>דק'</small></div><div><h3>${esc(a.name)}</h3><ul class="spots">${lis(a.items, 'נגב')}</ul></div></li>`).join('');
+  (S.areas || []).map((a, i) => `<li><div class="min"><b${String(a.time).length > 2 ? ' class="rng"' : ''}>${esc(a.time)}</b><small>דק'</small></div><div><details${i === 0 ? ' open' : ''}><summary><h3>${esc(a.name)}</h3><span class="more">${(a.items || []).length} מקומות – להצגה</span></summary><ul class="spots">${lis(a.items, 'נגב')}</ul></details></div></li>`).join('');
 
 /* place photos */
 const strip = (id, arr) => { const el = $(id); if (!el) return;
