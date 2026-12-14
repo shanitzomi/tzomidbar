@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הוראות לג'קוזי | צומדבר</title>
+<meta name="claude:search" content="כרטיס הוראות קצר לג'קוזי בצימר: בטיחות, ארבעה שלבי הפעלה ממוספרים, טיפים וסיום. עיצוב גלויה בגווני חול וכתום עם כתב יד ותמונת האמבט. נקרא גם מדריך לאורחים.">
+<meta name="description" content="הוראות שימוש ובטיחות לג'קוזי בצימר צומדבר במרחב עם.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sand:light-dark(#f6e7d2,#1b120d);--paper:light-dark(#fdf6ec,#2a1c13);--ink:light-dark(#3a2414,#f5e6d3);--soft:light-dark(#6d4c33,#cfb69b);--rust:light-dark(#b2461f,#ee8a52);--warn:light-dark(#8f2a12,#ffb08a);--warnbg:light-dark(#fbe0cf,#3a1d12);--line:light-dark(#e2c7a4,#4a3324);--cream:#fff6ea;--hand:"Amatic SC","Assistant",sans-serif;--disp:"Amatic SC","Assistant",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:18px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--disp);font-weight:700;line-height:1;margin:0 0 .5em}
+h1{font-size:clamp(50px,9vw,72px)}h2{font-size:36px;color:var(--rust)}
+a{color:var(--rust)}
+:focus-visible{outline:3px solid #df8a3a;outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;gap:12px;padding:8px max(5vw,18px);border-bottom:1px solid var(--line)}
+.top img{height:44px;border-radius:12px;background:#fbf1e4}
+.top a.back{margin-inline-start:auto;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:8px 18px;border:2px solid var(--rust);border-radius:999px;text-decoration:none}
+.card{max-width:980px;margin:clamp(16px,4vw,40px) auto;padding:0 max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,44px);align-items:start}
+.pic{position:sticky;top:20px;margin:0}
+.pic img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;box-shadow:0 22px 40px -22px rgba(60,25,5,.55);display:block}
+.safety{background:var(--warnbg);border-radius:16px;padding:16px 18px;margin-bottom:26px}
+.safety h2{color:var(--warn);margin-bottom:8px;font-size:32px}
+.safety ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.safety li:last-child{font-weight:700}
+ol.steps{list-style:none;margin:0 0 26px;padding:0;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+ol.steps li::before{content:counter(s);font-family:Assistant,sans-serif;font-size:20px;font-weight:700;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--rust);color:var(--rust);display:grid;place-items:center}
+ul.tips{margin:0 0 26px;padding-inline-start:20px;display:grid;gap:6px}
+.end{border-top:2px dashed var(--line);padding-top:18px}
+.bye{font-family:var(--disp);font-size:42px;color:var(--rust);margin-top:14px}
+@media(max-width:760px){.card{grid-template-columns:1fr}.pic{position:static}.pic img{aspect-ratio:4/3}}
+@media print{.top a.back{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html" aria-label="צומדבר – לעמוד הראשי"><img src="img/logo.webp" alt="צומדבר"></a>
+  <a class="back" href="index.html">חזרה לאתר</a>
+</div>
+<div class="card">
+  <figure class="pic"><img src="img/bath-02.jpg" alt="אמבט הג'קוזי בצימר עם בקבוקי סבון ושמפו"></figure>
+  <main>
+    <h1 data-t="title"></h1>
+    <section class="safety" aria-labelledby="hs"><h2 id="hs">לפני שנכנסים</h2><ul id="safety"></ul></section>
+    <h2>הפעלה</h2>
+    <ol class="steps" id="steps"></ol>
+    <h2>טיפים</h2>
+    <ul class="tips" id="tips"></ul>
+    <div class="end"><h2>בסיום</h2><p data-t="end"></p><div class="bye" data-t="closing"></div></div>
+  </main>
+</div>
+<script src="content.js"></script>
+<script>
+{
+let S = window.SITE || {};
+const J = S.jacuzzi || {};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li = a => (a || []).map(x => `<li>${esc(x)}</li>`).join('');
+document.querySelectorAll('[data-t]').forEach(el => el.textContent = J[el.dataset.t] ?? '');
+document.getElementById('safety').innerHTML = li(J.safety);
+document.getElementById('steps').innerHTML = li(J.steps);
+document.getElementById('tips').innerHTML = li(J.tips);
+const gc = String(S.stats?.goatcounter || '').trim().toLowerCase();
+if (/^[a-z0-9-]+$/.test(gc) && location.protocol === 'https:') {
+  const s = document.createElement('script'); s.async = true; s.dataset.goatcounter = `https://${gc}.goatcounter.com/count`; s.src = 'https://gc.zgo.at/count.js'; document.body.appendChild(s);
+}
+}
+</script>
+</body>
+</html>
