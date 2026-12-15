@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="light">
-<head>
+<html lang="he" dir="rtl" data-theme="light"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>הוראות לג'קוזי | צומדבר</title>
-<meta name="claude:search" content="כרטיס הוראות קצר לג'קוזי בצימר: בטיחות, ארבעה שלבי הפעלה ממוספרים, טיפים וסיום. עיצוב גלויה בגווני חול וכתום עם כתב יד ותמונת האמבט. נקרא גם מדריך לאורחים.">
 <meta name="description" content="הוראות שימוש ובטיחות לג'קוזי בצימר צומדבר במרחב עם.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="img/logo.webp">
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&amp;family=Assistant:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--sand:light-dark(#f6e7d2,#1b120d);--paper:light-dark(#fdf6ec,#2a1c13);--ink:light-dark(#3a2414,#f5e6d3);--soft:light-dark(#6d4c33,#cfb69b);--rust:light-dark(#b2461f,#ee8a52);--warn:light-dark(#8f2a12,#ffb08a);--warnbg:light-dark(#fbe0cf,#3a1d12);--line:light-dark(#e2c7a4,#4a3324);--cream:#fff6ea;--hand:"Amatic SC","Assistant",sans-serif;--disp:"Amatic SC","Assistant",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,7 +15,7 @@ body{margin:0;background:var(--sand);color:var(--ink);font:18px/1.6 Assistant,"S
 h1,h2{font-family:var(--disp);font-weight:700;line-height:1;margin:0 0 .5em}
 h1{font-size:clamp(50px,9vw,72px)}h2{font-size:36px;color:var(--rust)}
 a{color:var(--rust)}
-:focus-visible{outline:3px solid #df8a3a;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--cream)}
 .top{display:flex;align-items:center;gap:12px;padding:8px max(5vw,18px);border-bottom:1px solid var(--line)}
 .top img{height:44px;border-radius:12px;background:#fbf1e4}
 .top a.back{margin-inline-start:auto;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:8px 18px;border:2px solid var(--rust);border-radius:999px;text-decoration:none}
@@ -39,23 +37,24 @@ ul.tips{margin:0 0 26px;padding-inline-start:20px;display:grid;gap:6px}
 </style>
 </head>
 <body>
-<div class="top">
+<header class="top">
   <a href="index.html" aria-label="צומדבר – לעמוד הראשי"><img src="img/logo.webp" alt="צומדבר"></a>
   <a class="back" href="index.html">חזרה לאתר</a>
-</div>
+</header>
 <div class="card">
   <figure class="pic"><img src="img/bath-02.jpg" alt="אמבט הג'קוזי בצימר עם בקבוקי סבון ושמפו"></figure>
   <main>
-    <h1 data-t="title"></h1>
-    <section class="safety" aria-labelledby="hs"><h2 id="hs">לפני שנכנסים</h2><ul id="safety"></ul></section>
+    <h1 data-t="title">איך מפעילים את הג'קוזי</h1>
+    <section class="safety" aria-labelledby="hs"><h2 id="hs">לפני שנכנסים</h2><ul id="safety"><li>ילדים ותינוקות – לא בג'קוזי מלא ועם זרמים</li><li>עד 20 דקות עם זרמים, ולשתות מים</li><li>להתרחק מפתח השאיבה בתוך האמבט</li><li>השימוש באחריות המתרחץ</li></ul></section>
     <h2>הפעלה</h2>
-    <ol class="steps" id="steps"></ol>
+    <ol class="steps" id="steps"><li>מדליקים את המתג העליון ליד המראה (נורה כתומה)</li><li>סוגרים את הפקק</li><li>ממלאים מים חמימים מעל כל פתחי הזרמים</li><li>לוחצים על הכפתור האפור בצד שמאל</li></ol>
     <h2>טיפים</h2>
-    <ul class="tips" id="tips"></ul>
-    <div class="end"><h2>בסיום</h2><p data-t="end"></p><div class="bye" data-t="closing"></div></div>
+    <ul class="tips" id="tips"><li>קצף: לחיצה אחת של שמפו, לא סבון גוף</li><li>עוצמת זרם: מסובבים את המסגרת של כל פתח</li><li>חלון: פותחים מלמעלה בלבד</li></ul>
+    <div class="end"><h2>בסיום</h2><p data-t="end">מכבים זרמים, רק אז פותחים את הפקק, ומכבים את המתג.</p><div class="bye" data-t="closing">רחצה נעימה!</div></div>
   </main>
 </div>
-<script src="content.js?v=202612141439"></script>
+<footer style="text-align:center;padding:0 18px 32px"><a href="accessibility.html">הצהרת נגישות</a></footer>
+<script src="content.js?v=202612150859"></script>
 <script>
 {
 let S = window.SITE || {};
@@ -72,5 +71,4 @@ if (/^[a-z0-9-]+$/.test(gc) && location.protocol === 'https:') {
 }
 }
 </script>
-</body>
-</html>
+</body></html>
