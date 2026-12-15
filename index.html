@@ -163,9 +163,8 @@ dialog#lb::backdrop{background:rgba(22,12,6,.92)}
 /* reviews */
 .reviews{background:var(--sand)}
 .reviews .wrap{text-align:center}
-.score{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;margin-top:4px}
-.score b{font-family:var(--disp);font-size:46px;color:var(--rust);line-height:1}
-.score .stars{color:var(--ochre);font-size:22px;letter-spacing:2px}
+.score{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none;font-weight:700;margin-top:4px}
+.score .stars{color:var(--ochre);font-size:32px;line-height:1.2;letter-spacing:3px}
 .score:hover span:last-child{text-decoration:underline}
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px;text-align:start}
 .quotes figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;position:relative}
@@ -346,7 +345,7 @@ footer .acc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margi
 <section class="band reviews" id="reviews" aria-labelledby="revTitle">
   <div class="wrap">
     <h2 id="revTitle" data-t="reviews.title">מה אומרים האורחים</h2>
-    <a class="score" data-k="maps" href="https://maps.google.com/?cid=2308889398380297357" target="_blank" rel="noopener" aria-describedby="nw"><b data-t="reviews.rating">5.0</b><span class="stars" aria-hidden="true">★★★★★</span><span class="vh">מתוך 5 כוכבים</span><span data-t="reviews.source">דירוג בגוגל</span></a>
+    <a class="score" data-k="maps" href="https://maps.google.com/?cid=2308889398380297357" target="_blank" rel="noopener" aria-describedby="nw"><span class="stars" aria-hidden="true">★★★★★</span><span class="vh">5 מתוך 5 כוכבים, </span><span data-t="reviews.source">דירוג בגוגל</span></a>
     <div class="quotes" id="quotes"><figure><svg class="qm" viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26V15C0 6.5 4.6 1.4 12.4 0l1.4 3.6C9.4 5 7.1 7.9 6.9 12H13v14H0Zm20.4 0V15c0-8.5 4.6-13.6 12.4-15l1.2 3.6c-4.4 1.4-6.7 4.3-6.9 8.4H34v14H20.4Z"></path></svg><blockquote>צימר מושלם! נוף מדברי מהמם, הכל כל כך נקי ונעים! שני ודרור מארחים מדהימים, דואגים וקשובים לכל דבר. תודה! מומלץ בחום!</blockquote><figcaption><b>אופיר מ.</b><small>ביקורת בגוגל</small></figcaption></figure><figure><svg class="qm" viewBox="0 0 34 26" aria-hidden="true"><path fill="currentColor" d="M0 26V15C0 6.5 4.6 1.4 12.4 0l1.4 3.6C9.4 5 7.1 7.9 6.9 12H13v14H0Zm20.4 0V15c0-8.5 4.6-13.6 12.4-15l1.2 3.6c-4.4 1.4-6.7 4.3-6.9 8.4H34v14H20.4Z"></path></svg><blockquote>צימר מפנק עם אווירה חמה. מיטה נוחה, חדר מאוד נעים.</blockquote><figcaption><b>דריה ר.</b><small>ביקורת בגוגל</small></figcaption></figure></div>
   </div>
 </section>
@@ -457,7 +456,7 @@ footer .acc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margi
   <a data-k="airbnb" href="https://airbnb.com/h/tzomidbar" target="_blank" rel="noopener" aria-describedby="nw"><svg aria-hidden="true"><use href="#i-bnb"></use></svg>Airbnb</a>
 </nav>
 
-<script src="content.js?v=202612150859"></script>
+<script src="content.js?v=202612150910"></script>
 <script>
 {
 let S = window.SITE || {};
