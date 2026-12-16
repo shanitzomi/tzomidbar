@@ -21,7 +21,7 @@ window.SITE = {
     "instagram": "https://www.instagram.com/tzomidbar/"
   },
   "stats": {
-    "goatcounter": ""
+    "goatcounter": "tzomidbar"
   },
   "hero": {
     "place": "מרחב עם · רמת הנגב",
